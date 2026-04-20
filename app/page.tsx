@@ -1,66 +1,65 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import styles from './page.module.css';
+import Card from './components/Card';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.main}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>
+          <span className="gradient-text">Project</span> Cypher
+        </h1>
+        <p className={styles.subtitle}>
+          Secure collaboration platform for our Cryptography final project. 
+          Manage members, schedule protocol design syncs, and share encrypted payloads.
+        </p>
+      </header>
+
+      <div className={styles.grid}>
+        <Link href="/members" className={styles.cardLink}>
+          <Card title="Team Members" className={styles.dashboardCard}>
+            <p>View the project roster, roles, and contact keys.</p>
+            <div className={styles.cardAction}>View Directory &rarr;</div>
+          </Card>
+        </Link>
+
+        <Link href="/schedule" className={styles.cardLink}>
+          <Card title="Meeting Schedule" className={styles.dashboardCard}>
+            <p>Upcoming syncs and protocol review sessions.</p>
+            <div className={styles.cardAction}>View Calendar &rarr;</div>
+          </Card>
+        </Link>
+
+        <Link href="/files" className={styles.cardLink}>
+          <Card title="Secure Vault" className={styles.dashboardCard}>
+            <p>Access and upload project deliverables, reports, and code.</p>
+            <div className={styles.cardAction}>Access Files &rarr;</div>
+          </Card>
+        </Link>
+
+        <div className={styles.cardLink}>
+          <Card title="System Status" className={styles.dashboardCard}>
+            <div className={styles.statusBox}>
+              <div className={styles.statusRow}>
+                <span className="mono">Encryption:</span>
+                <span className={styles.statusOk}>AES-256 Active</span>
+              </div>
+              <div className={styles.statusRow}>
+                <span className="mono">Network:</span>
+                <span className={styles.statusOk}>Connected</span>
+              </div>
+              <div className={styles.statusRow}>
+                <span className="mono">Keys:</span>
+                <span className={styles.statusOk}>Synced</span>
+              </div>
+            </div>
+          </Card>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+      
+      <div className={styles.cryptoDecoration}>
+        <div className={styles.binaryLine}>01000011 01110010 01111001 01110000 01110100 01101111</div>
+      </div>
+    </main>
   );
 }
