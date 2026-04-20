@@ -6,7 +6,7 @@
 
 .header {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
 }
 
 .title {
@@ -18,6 +18,37 @@
 .subtitle {
   color: var(--foreground-muted);
   font-size: 1.1rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.memberCount {
+  font-size: 0.9rem;
+  color: var(--foreground-muted);
+}
+
+.addBtn {
+  background: var(--primary);
+  color: var(--background);
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.addBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--primary-glow);
 }
 
 .grid {
@@ -32,6 +63,29 @@
   position: relative;
 }
 
+.removeBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--foreground-muted);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: all 0.15s;
+}
+
+.memberCard:hover .removeBtn {
+  opacity: 1;
+}
+
+.removeBtn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
 .cardHeader {
   position: relative;
   width: 80px;
@@ -43,7 +97,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--surface-hover), var(--border));
+  background: var(--surface-hover);
   border: 2px solid var(--primary);
   display: flex;
   align-items: center;
@@ -51,7 +105,7 @@
   font-size: 2rem;
   font-weight: bold;
   color: var(--primary);
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+  box-shadow: 0 0 20px var(--primary-glow);
 }
 
 .statusIndicator {
@@ -62,9 +116,15 @@
   height: 16px;
   border-radius: 50%;
   border: 2px solid var(--surface);
+  cursor: pointer;
+  transition: transform 0.15s;
 }
 
-.statusIndicator[data-status="online"] { background: var(--primary); }
+.statusIndicator:hover {
+  transform: scale(1.2);
+}
+
+.statusIndicator[data-status="online"] { background: #10b981; }
 .statusIndicator[data-status="busy"] { background: #f59e0b; }
 .statusIndicator[data-status="offline"] { background: var(--foreground-muted); }
 
@@ -82,45 +142,121 @@
   margin-bottom: 1.5rem;
 }
 
-.pgpBox {
-  background: rgba(0,0,0,0.4);
+.emailBox {
+  background: var(--surface-hover);
   padding: 0.75rem;
   border-radius: 8px;
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
   width: 100%;
-  margin-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.pgpLabel {
-  font-size: 0.75rem;
+.emailLabel {
+  font-size: 0.7rem;
   color: var(--foreground-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.pgpKey {
+.emailValue {
   font-size: 0.85rem;
-  color: var(--primary);
-  word-break: break-all;
+  color: var(--foreground);
+  font-family: var(--font-mono);
 }
 
-.messageBtn {
+/* ─── Modal ─── */
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
   width: 100%;
-  padding: 0.75rem;
-  background: transparent;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+}
+
+.modalField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.modalField label {
+  font-size: 0.8rem;
+  color: var(--foreground-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.modalField input {
+  background: var(--surface-hover);
   border: 1px solid var(--border);
   color: var(--foreground);
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 0.2s;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
 }
 
-.messageBtn:hover {
-  background: var(--surface-hover);
+.modalField input:focus {
   border-color: var(--primary);
-  color: var(--primary);
-  box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.cancelBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground-muted);
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.cancelBtn:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+
+.confirmBtn {
+  background: var(--primary);
+  color: var(--background);
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.confirmBtn:hover {
+  opacity: 0.9;
 }
